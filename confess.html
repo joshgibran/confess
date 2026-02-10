@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sebuah Kejujuran</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Poppins:wght@300;400&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(120deg, #ff9eb8, #ffd1dc, #ffc1d9);
+    background-size: 300% 300%;
+    animation: bgMove 12s ease infinite;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* floating hearts */
+.heart {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: rgba(255,182,193,0.6);
+    transform: rotate(45deg);
+    animation: float 14s linear infinite;
+}
+.heart::before,
+.heart::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background: rgba(255,182,193,0.6);
+    border-radius: 50%;
+    position: absolute;
+}
+.heart::before { top:-8px; left:0; }
+.heart::after { left:-8px; top:0; }
+
+@keyframes float {
+    from { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+    to { transform: translateY(-10vh) rotate(45deg); opacity: 1; }
+}
+
+.card {
+    width: 90%;
+    max-width: 520px;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(18px);
+    border-radius: 28px;
+    padding: 42px 30px;
+    box-shadow: 0 25px 60px rgba(255,105,135,0.35);
+    z-index: 2;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    color: #c2466d;
+}
+
+p {
+    font-size: 16.5px;
+    line-height: 1.9;
+    color: #6a2f46;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    border: none;
+    margin-top: 20px;
+    font-size: 15px;
+    background: rgba(255,255,255,0.85);
+}
+
+.btn {
+    margin-top: 28px;
+    padding: 14px 36px;
+    border-radius: 30px;
+    border: none;
+    font-size: 14.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.next {
+    background: linear-gradient(135deg, #f3a0b7, #e86a93);
+    color: white;
+}
+.next:hover { transform: scale(1.05); }
+
+.yes {
+    background: linear-gradient(135deg, #d94f7c, #b63c62);
+    color: white;
+    margin-right: 10px;
+}
+.no {
+    background: transparent;
+    border: 1px solid #e3a3b6;
+    color: #a65b75;
+}
+
+.actions { margin-top: 34px; }
+
+.page { display: none; animation: slideUp 0.6s ease; }
+.page.active { display: block; }
+
+/* indicator */
+.indicator {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #e8a2b8;
+    border-radius: 50%;
+    opacity: 0.4;
+}
+.dot.active {
+    opacity: 1;
+    background: #d94f7c;
+}
+
+@keyframes slideUp {
+    from { opacity:0; transform: translateY(20px); }
+    to { opacity:1; transform: translateY(0); }
+}
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart" style="left:10%;animation-delay:0s"></div>
+<div class="heart" style="left:30%;animation-delay:4s"></div>
+<div class="heart" style="left:55%;animation-delay:7s"></div>
+<div class="heart" style="left:75%;animation-delay:10s"></div>
+
+<div class="card">
+
+<div class="indicator">
+  <div class="dot active"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+</div>
+
+<!-- PAGE 0 -->
+<div class="page active">
+    <h1>Hai 🤍</h1>
+    <p>Sebelum membaca lebih jauh, boleh aku tahu namamu?</p>
+    <input id="namaInput" placeholder="Tulis namamu di sini…">
+    <button class="btn next" onclick="simpanNama()">Lanjut</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page">
+    <h1 id="sapaan"></h1>
+    <p>
+        Aku menulis ini dengan hati yang tenang.  
+        Setelah banyak merenung dan berdoa,  
+        aku ingin menyampaikan ini dengan cara yang lembut.
+    </p>
+    <button class="btn next" onclick="nextPage()">Lanjut</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+    <p>
+        Aku percaya tidak ada pertemuan yang kebetulan.  
+        Ada rencana baik yang Tuhan izinkan hadir  
+        lewat orang-orang yang kita temui.
+    </p>
+    <button class="btn next" onclick="nextPage()">Lanjut</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+    <p>
+        Perasaanku tumbuh perlahan,  
+        dijaga dalam doa dan kesabaran.  
+        Bukan tergesa, dan bukan sekadar rasa singgah.
+    </p>
+    <button class="btn next" onclick="nextPage()">Lanjut</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+    <p>
+        Hari ini aku memilih jujur.  
+        Tanpa paksaan.  
+        Tanpa tuntutan.  
+        Hanya niat baik yang ingin tetap benar.
+    </p>
+    <button class="btn next" onclick="nextPage()">Lanjut</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+    <p>
+        Apa pun jawabanmu,  
+        aku percaya Tuhan tetap memegang kendali.  
+        Terima kasih sudah membaca sampai sini 🤍
+    </p>
+    <div class="actions">
+        <button class="btn yes" onclick="jawab(true)">
+            Ya, aku mau jalanin ini bersamamu 🤍
+        </button>
+        <button class="btn no" onclick="jawab(false)">
+            Terima kasih, kita temanan dulu 🙏
+        </button>
+    </div>
+</div>
+
+</div>
+
+<script>
+const pages = document.querySelectorAll('.page');
+const dots = document.querySelectorAll('.dot');
+let index = 0;
+let nama = "";
+
+function simpanNama() {
+    nama = document.getElementById("namaInput").value.trim();
+    if (!nama) return alert("Tulis namamu dulu ya 🤍");
+    document.getElementById("sapaan").innerText = "Hai, " + nama + ".";
+    nextPage();
+}
+
+function nextPage() {
+    pages[index].classList.remove('active');
+    dots[index].classList.remove('active');
+    index++;
+    pages[index].classList.add('active');
+    dots[index].classList.add('active');
+}
+
+function jawab(accept) {
+    const nomor = "6285159229463"; // nomor kamu
+    let pesan = accept
+      ? "Aku sudah membaca semuanya 🤍\nTerima kasih atas kejujuranmu.\nKita jalanin bersama ya 🫶🫶🫶."
+      : "Aku sudah membaca semuanya 🤍\nTerima kasih atas niat baikmu.\nUntuk sekarang, kita temanan dulu ya 🙏";
+
+    window.open(
+      "https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesan),
+      "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
